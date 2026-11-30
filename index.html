@@ -164,6 +164,10 @@ function blobURL(id,cb){
  try{var u=URL.createObjectURL(new Blob([BUF.slice(c.o,c.o+c.l)],{type:CLIPS.mime||'audio/mpeg'}));URLS[id]=u;cb(u);}catch(e){cb(null);}
 }
 function play(id){var my=++tok;blobURL(id,function(u){if(!u||my!==tok)return;try{if(cur)cur.pause();cur=new Audio(u);cur.play();}catch(e){}});}
+function clipId(txt,lang){
+ var m=CLIPS.map[lang]||{},k=String(txt).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[.،,؟?!:؛«»"]/g,' ').replace(/\s+/g,' ').trim();
+ return m[k]||m[txt]||null;
+}
 function say(txt){
  var lang=S.dialect||'ar';
  var id=clipId(txt,lang)||clipId(txt,'ar');
