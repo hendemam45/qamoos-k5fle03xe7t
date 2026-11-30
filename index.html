@@ -225,7 +225,7 @@ function vWords(cid){
  var words=c.w.map(function(w,i){
   return '<div class="word"><div class="big" style="background:'+c.col+'">'+ic(w.p)+'</div><h2>'+w.ar+'</h2>'+
   ((S.dialect==='eg'?w.eg:S.dialect==='gu'?w.gu:w.ar)!==w.ar?'<div class="dial">'+(S.dialect==='eg'?w.eg:S.dialect==='gu'?w.gu:w.ar)+'</div>':'')+
-  '<button class="say" data-say="'+esc(w.ar)+'">'+ic('speaker')+'</button>'+
+  '<button class="say" data-say="'+esc(S.dialect==='eg'?w.eg:S.dialect==='gu'?w.gu:w.ar)+'">'+ic('speaker')+'</button>'+
   '<button class="btn light" data-word="'+w.id+'">'+(S.done['w'+w.id]?'<span class="done">تعلّمتها</span>':'تعلّمتها')+'</button></div>';
  }).join('');
  return head(c.ar,ar(c.w.length)+' كلمات','#/home')+'<main class="fade"><div class="grid2">'+words+'</div></main>';
