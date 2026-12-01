@@ -52,7 +52,7 @@ main{padding:16px 14px 8px;display:flex;flex-direction:column;gap:12px}
 nav{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid #EFE7D8;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}
 nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#8C86A8;padding:4px 8px;border-radius:14px;text-decoration:none}
 nav a .nic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#F4EFE4}
-nav a img{width:22px;height:22px}
+nav a img{width:26px;height:26px}
 nav a.on{color:var(--teal)}
 nav a.on .nic{background:var(--teal-l)}
 .opt{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;box-shadow:var(--sh2);padding:12px 14px;width:100%;font-weight:800;font-size:17px}
@@ -207,10 +207,14 @@ function vWelcome(){
  [3,4,5,6,7].map(function(a){return '<button data-age="'+a+'" class="'+(S.age===a?'on':'')+'">'+ar(a)+'</button>'}).join('')+'</div>'+
  '</div><button class="btn" id="startw">هَيّا نَبدأ الرِّحلة</button></main>';
 }
+function vEx(){
+ var items=[['#/word/feel','face_happy','#EDE7FA','مُفرداتي','اسمَع الكَلِمة وتَعلَّمها'],['#/sent','chat','#E3EBFF','جُمَلي','رَكِّب الجُملة بالكَلِمات'],['#/und','bulb','#FFF0D4','أفهَم','اسمَع واختَر الصّورة'],['#/story','book','#E0F3E7','قِصَّتي','اقرَأ قِصَّةَ اليَوم']];
+ return head('تَماريِن','اختَر نَشاطًا لِتَلعَب وتَتَعلَّم')+'<main class="fade"><div class="grid2">'+items.map(function(i){return '<button class="tile" data-go="'+i[0]+'"><span class="art" style="background:'+i[2]+'">'+ic(i[1])+'</span><b>'+i[3]+'</b><small class="mut" style="display:block;margin-top:4px">'+i[4]+'</small></button>';}).join('')+'</div></main>';
+}
 function vHome(){
  var cats=CATS.map(function(c){
   return '<button class="cat" data-go="#/word/'+c.id+'"><span class="chip" style="background:'+c.col+';color:'+c.ink+'">'+ic(c.w[0].p)+'</span>'+
-  '<span style="text-align:start"><b style="font-size:18px">'+c.ar+'</b><div class="mut">'+c.w.length+' كلمات</div></span></button>';
+  '<span style="text-align:start"><b style="font-size:18px">'+c.ar+'</b><div class="mut">'+ar(c.w.length)+' كلمات</div></span></button>';
  }).join('');
  return head('قاموس طفلي','رحلةٌ إلى لغةٍ غنيّةٍ ولسانٍ واثق')+
  '<main class="fade"><div class="card row" style="justify-content:space-between"><div><div class="b2">أهلًا '+esc(S.name||'بك')+'</div><div class="mut">'+ar(CATS.reduce(function(a,c){return a+c.w.length},0))+' كلمة، و'+ar(SENT.length)+' جُملة، وقِصّة</div></div>'+stars()+'</div>'+
@@ -296,6 +300,7 @@ function render(){
  if(r==='welcome')h=vWelcome();
  else if(r==='home')h=vHome();
  else if(r.indexOf('word')===0)h=vWords(r.split('/')[1]||'feel');
+ else if(r==='ex')h=vEx();
  else if(r==='sent')h=vSent();
  else if(r==='und')h=vUnd();
  else if(r==='story')h=vStory();
@@ -328,6 +333,7 @@ document.addEventListener('click',function(e){
 });
 if(!location.hash)location.hash=S.seen?'#/home':'#/welcome';
 render();
+Promise.all([1,2,3].map(function(n){return fetch('qart'+n+'.txt?v=2').then(function(r){return r.json()})})).then(function(a){a.forEach(function(o){for(var k in o)IC[k]=o[k]});render();}).catch(function(){});
 </script>
 </body>
 </html>
