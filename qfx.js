@@ -40,7 +40,8 @@ var st=document.createElement('style');st.textContent=
 '.qltr.right{background:#E4F5E9;border-color:#3FA66A;color:#23794A}'+
 '.qltr.wrong{background:#FBE7E3;border-color:#D2523F;color:#B03A28}'+
 '.qart img{width:78%;height:78%;object-fit:contain}'+
-'.qstki img{width:46px;height:46px;object-fit:contain}';
+'.qstki img{width:46px;height:46px;object-fit:contain}'+
+'.qburst img{width:76px;height:76px}';
 document.head.appendChild(st);
 
 /* ---------- overlay ---------- */
