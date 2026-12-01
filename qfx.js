@@ -167,7 +167,7 @@ function qSummary(){var tot=CATS.reduce(function(a,c){return a+c.w.length},0);
  var got=Object.keys(S.done).length;
  var days=0;for(var i=0;i<7;i++){var d=new Date();d.setDate(d.getDate()-i);if(S.days[d.toISOString().slice(0,10)]>0)days++}
  if(qtoday()>0)days=Math.max(days,1);
- return 'تقرير «قاموس طفلي» — '+(S.name||'الطفل')+'\nالكلمات المتعلمة: '+got+' من '+tot+'\nالنجوم: '+S.stars+'\nأيام النشاط هذا الأسبوع: '+days+' من ٧\nالأيام المتتالية: '+((S.streak||0)+(qmet()?1:0))+'\nاستشيري طبيب التخاطب عند أي قلق.'}
+ return 'تقرير «قاموس طفلي»: '+(S.name||'الطفل')+'\nالكلمات المتعلمة: '+ar(got)+' من '+ar(tot)+'\nالنجوم: '+ar(S.stars)+'\nأيام النشاط هذا الأسبوع: '+ar(days)+' من ٧\nالأيام المتتالية: '+ar((S.streak||0)+(qmet()?1:0))+'\nاستشيري طبيب التخاطب عند أي قلق.'}
 var _vPar=vPar;
 vPar=function(){qroll();var h=_vPar();
  var card='<div class="card"><div class="b2">تَسجيلُ صَوتِ الطِّفل</div><p class="mut" style="margin-top:4px">لِيُقَلِّدَ الطِّفلُ الكَلِمَة وَيَسمَعَ صَوتَهُ مَعَ النَّموذَج. التَّسجيلُ يُحفَظُ على الجِهازِ فَقَط ولا يُرسَل.</p>'+
