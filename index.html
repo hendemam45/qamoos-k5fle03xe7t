@@ -338,6 +338,6 @@ if(!location.hash)location.hash=S.seen?'#/home':'#/welcome';
 render();
 Promise.all([1,2,3].map(function(n){return fetch('qart'+n+'.txt?v=2').then(function(r){return r.json()})})).then(function(a){a.forEach(function(o){for(var k in o)IC[k]=o[k]});render();}).catch(function(){});
 </script>
-<script src="qfx.js?v=4"></script>
+<script src="qfx.js?v=5"></script>
 </body>
 </html>
