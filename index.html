@@ -312,7 +312,7 @@ function render(){
  document.getElementById('nav').innerHTML=(r==='welcome')?'':navHtml();
 }
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-go],[data-age],[data-dial],[data-say],[data-word],[data-add],[data-reset],[data-checksent],[data-pick],[data-nextund],[data-story],[data-resetall],#startw');
+ var t=e.target.closest('[data-go],[data-age],[data-dial],[data-say],[data-word],[data-add],[data-reset],[data-checksent],[data-pick],[data-nextund],[data-nextsent],[data-story],[data-resetall],#startw');
  if(!t)return;
  if(t.id==='startw'){var nm=document.getElementById('nm');S.name=(nm&&nm.value||'').trim();S.seen=true;save();go('#/home');render();return;}
  if(t.dataset.go){go(t.dataset.go);return;}
