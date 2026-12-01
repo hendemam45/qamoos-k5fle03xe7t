@@ -38,7 +38,9 @@ var st=document.createElement('style');st.textContent=
 '.qwotd{display:flex;align-items:center;gap:14px}'+
 '.qltr{font-size:30px;font-weight:900;width:64px;height:64px;border-radius:18px;border:2px solid #E6DCC8;background:#fff;display:grid;place-items:center}'+
 '.qltr.right{background:#E4F5E9;border-color:#3FA66A;color:#23794A}'+
-'.qltr.wrong{background:#FBE7E3;border-color:#D2523F;color:#B03A28}';
+'.qltr.wrong{background:#FBE7E3;border-color:#D2523F;color:#B03A28}'+
+'.qart img{width:78%;height:78%;object-fit:contain}'+
+'.qstki img{width:46px;height:46px;object-fit:contain}';
 document.head.appendChild(st);
 
 /* ---------- overlay ---------- */
@@ -133,7 +135,7 @@ function vCword(){var all=allW();
  return head('أَكمِلِ الكَلِمَة','اِختَرِ الحَرفَ النّاقِص','#/ex')+
  '<main class="fade"><div class="card" style="text-align:center">'+
  '<div class="mut" style="text-align:start">كَلِمَة '+ar((S.cw||0)+1)+' مِن '+ar(all.length)+'</div>'+
- '<div style="width:130px;height:130px;margin:10px auto;border-radius:28px;background:'+it.c.col+';display:grid;place-items:center">'+ic(it.w.p)+'</div>'+
+ '<div class="art qart" style="width:130px;height:130px;margin:10px auto;border-radius:28px;background:'+it.c.col+';display:grid;place-items:center">'+ic(it.w.p)+'</div>'+
  '<div class="b2" style="font-size:19px;margin-bottom:4px">ما أوَّلُ حَرفٍ في هٰذِهِ الكَلِمَة؟</div>'+
  '<div style="display:flex;gap:10px;justify-content:center;margin-top:10px">'+o.opts.map(function(l){
    var cls='qltr';if(o.pick){if(l===firstLet(it.w.ar))cls+=' right';else if(l===o.pick)cls+=' wrong'}
@@ -186,7 +188,9 @@ document.addEventListener('click',function(e){
  if(a==='mic'){S.micOK=!S.micOK;save();render();return}
  if(a==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(qSummary()),'_blank','noopener');return}
  if(a==='cwpick'){var o=cwOpts();if(o.pick)return;var it=cwItem();o.pick=t.dataset.l;
-  if(o.pick===firstLet(it.w.ar)){S.stars++;save()}render();return}
+  if(o.pick===firstLet(it.w.ar)){S.stars++;save();render()}
+  else{render();setTimeout(function(){if(CW){CW.pick=null;render()}},800)}
+  return}
  if(a==='cwnext'){S.cw=(S.cw||0)+1;CW=null;save();render();return}
  if(a==='cwagain'){S.cw=0;CW=null;save();render();return}
 });
