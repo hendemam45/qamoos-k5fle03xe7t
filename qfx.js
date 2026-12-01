@@ -173,7 +173,8 @@ vPar=function(){qroll();var h=_vPar();
  var card='<div class="card"><div class="b2">تَسجيلُ صَوتِ الطِّفل</div><p class="mut" style="margin-top:4px">لِيُقَلِّدَ الطِّفلُ الكَلِمَة وَيَسمَعَ صَوتَهُ مَعَ النَّموذَج. التَّسجيلُ يُحفَظُ على الجِهازِ فَقَط ولا يُرسَل.</p>'+
  '<div class="seg" style="margin-top:10px"><button data-qx="mic" class="'+(S.micOK?'on':'')+'">'+(S.micOK?'مَسموح':'غَير مَسموح')+'</button></div></div>'+
  '<div class="card"><div class="b2">مُشارَكَةُ تَقريرِ الأُسبوع</div><p class="mut" style="margin-top:4px">مُلَخَّصٌ جاهِزٌ لِلإرسالِ عَبرَ واتساب لِلأَهلِ أَو لِمُتابَعَةِ التَّقَدُّم.</p>'+
- '<button class="btn light" style="margin-top:10px" data-qx="wa">مُشارَكَة عَبرَ واتساب</button></div>';
+ '<button class="btn light" style="margin-top:10px" data-qx="wago">مُشارَكَة عَبرَ واتساب</button>'+
+ '<a id="qwal" href="https://wa.me/?text='+encodeURIComponent(qSummary())+'" target="_blank" rel="noopener" style="display:none">w</a></div>';
  return h.replace('<div class="card"><div class="b2">إعداد ومراجعة',card+'<div class="card"><div class="b2">إعداد ومراجعة')};
 
 /* ---------- events ---------- */
@@ -187,7 +188,7 @@ document.addEventListener('click',function(e){
  if(a==='rp'){var r=recs()[id];if(r){try{new Audio(r).play()}catch(e){}}return}
  if(a==='rdel'){var rr=recs();delete rr[id];saveRecs(rr);render();return}
  if(a==='mic'){S.micOK=!S.micOK;save();render();return}
- if(a==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(qSummary()),'_blank','noopener');return}
+ if(a==='wago'){var l=document.getElementById('qwal');if(l)l.click();return}
  if(a==='cwpick'){var o=cwOpts();if(o.pick)return;var it=cwItem();o.pick=t.dataset.l;
   if(o.pick===firstLet(it.w.ar)){S.stars++;save();render()}
   else{render();setTimeout(function(){if(CW){CW.pick=null;render()}},800)}
