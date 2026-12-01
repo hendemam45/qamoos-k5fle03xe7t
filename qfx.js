@@ -199,3 +199,5 @@ document.addEventListener('click',function(e){
 qroll();
 render();
 })();
+
+;(function(){try{var s=document.createElement('script');s.src='care.js?v=1';document.body.appendChild(s)}catch(e){}})();
