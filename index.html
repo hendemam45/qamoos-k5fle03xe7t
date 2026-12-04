@@ -22,7 +22,7 @@ header.top{background:linear-gradient(160deg,#18A08F,#0E8C7F);color:#fff;border-
 header.top h1{font-size:26px;letter-spacing:-.4px}
 header.top small{opacity:.85;font-size:13px;font-weight:700}
 .pill{display:inline-block;background:#FFD9A0;color:#7A4A00;font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;margin-top:12px}
-.back{position:absolute;inset-inline-start:14px;top:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.back~small{display:none}.back~h1{padding-inline-start:50px}.back{position:absolute;inset-inline-start:14px;top:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
 .back img{width:20px;height:20px}
 main{padding:16px 14px 8px;display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
@@ -262,7 +262,7 @@ function vUnd(){
 function vStory(){
  var i=(S.story||0)%STORY.length,pg=STORY[i];
  return head('قِصَّتي',pg.t,'#/home')+
- '<main class="fade"><div class="card" style="text-align:center"><div style="width:150px;height:150px;margin:0 auto;border-radius:30px;background:var(--green-l);display:grid;place-items:center">'+ic(pg.p)+'</div>'+
+ '<main class="fade"><div class="card" style="text-align:center"><div style="width:150px;height:150px;margin:0 auto;border-radius:30px;background:var(--green-l);display:grid;place-items:center">'+ic(pg.p).replace('<img ','<img style="width:110px;height:110px;object-fit:contain" ')+'</div>'+
  '<p style="font-size:21px;font-weight:800;line-height:1.9;margin-top:14px">'+pg.x+'</p>'+
  '<button class="say" style="margin:12px auto 0" data-say="'+esc(pg.x)+'">'+ic('speaker')+'</button></div>'+
  '<div class="row" style="justify-content:space-between"><button class="btn light" data-story="'+((i-1+STORY.length)%STORY.length)+'">السّابق</button><button class="btn" data-story="'+((i+1)%STORY.length)+'">'+(i===STORY.length-1?'النّهاية':'التالي')+'</button></div></main>';
@@ -336,7 +336,7 @@ document.addEventListener('click',function(e){
 });
 if(!location.hash)location.hash=S.seen?'#/home':'#/welcome';
 render();
-Promise.all([1,2,3].map(function(n){return fetch('qart'+n+'.txt?v=2').then(function(r){return r.json()})})).then(function(a){a.forEach(function(o){for(var k in o)IC[k]=o[k]});render();}).catch(function(){});
+Promise.all([1,2,3,4].map(function(n){return fetch('qart'+n+'.txt?v=4').then(function(r){return r.json()})})).then(function(a){a.forEach(function(o){for(var k in o)IC[k]=o[k]});render();}).catch(function(){});
 </script>
 <script src="qfx.js?v=5"></script><script src="qx-ladder.js?v=1"></script>
 </body>
