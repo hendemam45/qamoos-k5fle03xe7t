@@ -233,7 +233,7 @@ function say(txt){
  pending=id;
  if(LOADING)return;
  LOADING=true;
- Promise.all([1,2,3,4,5].map(function(n){return fetch('qc'+n+'.txt',{cache:'force-cache'}).then(function(r){return r.text()})})).then(function(a){return a.join('').replace(/\s+/g,'')}).then(function(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}).then(function(b){BUF=b;LOADING=false;var p=pending;pending=null;if(p)play(p);}).catch(function(){LOADING=false;});
+ Promise.all([Promise.resolve('')]).then(function(a){return a.join('').replace(/\s+/g,'')}).then(function(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}).then(function(b){BUF=b;LOADING=false;var p=pending;pending=null;if(p)play(p);}).catch(function(){LOADING=false;});
 }
 /* ==== router ==== */
 function go(r){location.hash=r;}
