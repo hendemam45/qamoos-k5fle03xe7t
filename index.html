@@ -393,7 +393,7 @@ document.addEventListener('click',function(e){
 });
 if(!location.hash)location.hash=S.seen?'#/home':'#/welcome';
 render();
-Promise.all([1,2,3,4].map(function(n){return fetch('qart'+n+'.txt?v=5').then(function(r){return r.json()})}).concat([fetch('qart5a.txt?v=5').then(function(r){return r.json()}),fetch('qart5b.txt?v=5').then(function(r){return r.json()})])).then(function(a){a.forEach(function(o){for(var k in o)IC[k]=o[k]});render();}).catch(function(){});
+Promise.all([1,2,3,4].map(function(n){return fetch('qart'+n+'.txt?v=5').then(function(r){return r.json()})}).concat([fetch('qart5a.txt?v=5').then(function(r){return r.json()}),fetch('qart5b.txt?v=5').then(function(r){return r.json()}),fetch('qart6.txt?v=1').then(function(r){return r.json()}),fetch('qart7.txt?v=1').then(function(r){return r.json()}),fetch('qart8.txt?v=1').then(function(r){return r.json()})])).then(function(a){a.forEach(function(o){for(var k in o)IC[k]=o[k]});render();}).catch(function(){});
 </script>
 <script src="qfx.js?v=5"></script><script src="qx-ladder.js?v=1"></script>
 </body>
