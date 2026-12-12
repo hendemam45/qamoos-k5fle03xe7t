@@ -4,6 +4,7 @@
 if(window.__care)return;window.__care=1;
 var P=location.pathname.toLowerCase();
 var APP=/iqraa/.test(P)?'iqraa':/tawasol/.test(P)?'tawasol':/buthoor/.test(P)?'buthoor':/qamoos/.test(P)?'qamoos':/taleeq/.test(P)?'taleeq':'tawasol';
+var HIT=/iqraa|tawasol|buthoor|qamoos|taleeq/.test(P);
 var NAMES={iqraa:'اقرأ معي',tawasol:'تواصل طفلي',buthoor:'بذور الكلام',qamoos:'قاموس طفلي',taleeq:'طليق'};
 var GOALS={
 iqraa:['تمييز الحروف وأصواتها','القراءة المقطعية','الفهم القرائي'],
@@ -13,8 +14,8 @@ qamoos:['إثراء المفردات','الجمل والحوار','اللغة ا
 taleeq:['تقليل التوتر عند الكلام','الكلام بسهولة','الثقة والمشاركة']};
 var DIAL=[['eg','مصرية'],['gu','خليجية'],['lv','شامية'],['ar','فصحى']];
 var LS=window.localStorage;
-function ld(k,d){try{var v=LS.getItem('care.'+k);return v?JSON.parse(v):d}catch(e){return d}}
-function sv(k,v){try{LS.setItem('care.'+k,JSON.stringify(v))}catch(e){}}
+function ld(k,d){try{var v=LS.getItem('care.'+APP+'.'+k);if(v===null)v=LS.getItem('care.'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{LS.setItem('care.'+APP+'.'+k,JSON.stringify(v))}catch(e){}}
 var S=ld('s',{sensory:false,slow:false,mute:false,children:[],cur:0,log:[],track:[],sound:{},flags:{},rate:{}});
 function save(){sv('s',S)}
 function child(){return S.children[S.cur]||null}
@@ -99,7 +100,7 @@ var STUT_O6=['اجعل الحديث عن كلامه هادئًا وطبيعيً�
 var TRIG=['الكلام السريع','الأسئلة المتتابعة','الحماس','التعب','الغرباء','الكلام أمام آخرين','المقاطعة'];
 
 /* ---------- IndexedDB for recordings ---------- */
-function idb(cb){try{var r=indexedDB.open('care',1);r.onupgradeneeded=function(){r.result.createObjectStore('rec',{keyPath:'id'})};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+function idb(cb){try{var r=indexedDB.open('care-'+APP,1);r.onupgradeneeded=function(){r.result.createObjectStore('rec',{keyPath:'id'})};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
 function recAll(cb){idb(function(db){if(!db)return cb([]);var q=db.transaction('rec').objectStore('rec').getAll();q.onsuccess=function(){cb(q.result||[])};q.onerror=function(){cb([])}})}
 function recPut(o,cb){idb(function(db){if(!db)return cb&&cb();var t=db.transaction('rec','readwrite');t.objectStore('rec').put(o);t.oncomplete=function(){cb&&cb()}})}
 function recDel(id,cb){idb(function(db){if(!db)return cb&&cb();var t=db.transaction('rec','readwrite');t.objectStore('rec').delete(id);t.oncomplete=function(){cb&&cb()}})}
@@ -330,7 +331,7 @@ var n=document.createElement('div');n.style.cssText='position:fixed;top:66px;lef
 n.innerHTML='<span>خطة اليوم لـ'+esc(c.name)+' جاهزة في ركن الأسرة (٥ إلى ١٠ دقائق).</span> <button class="cr-b s" style="min-height:44px">لاحقًا</button>';n.querySelector('button').onclick=function(){n.remove()};document.body.appendChild(n);setTimeout(function(){n.remove()},9000)}
 
 function init(){fab();setTimeout(remind,2500)}
-;(function(){try{if(!('serviceWorker' in navigator))return;if(APP==='qamoos'||APP==='taleeq'||APP==='tawasol'){navigator.serviceWorker.register('cr-sw.js').catch(function(){})}}catch(e){}})();
+;(function(){try{if(!('serviceWorker' in navigator))return;if(HIT&&(APP==='qamoos'||APP==='taleeq'||APP==='tawasol')){navigator.serviceWorker.register('cr-sw.js').catch(function(){})}}catch(e){}})();
 window.__care={open:open,S:function(){return S}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
