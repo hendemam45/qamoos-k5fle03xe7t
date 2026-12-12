@@ -69,7 +69,7 @@ function wotd(){var all=allW();var doy=Math.floor((Date.now()-new Date(new Date(
  return '<div class="card"><div class="b2" style="margin-bottom:8px">كَلِمَةُ اليَوم</div><div class="qwotd">'+
  '<span class="art" style="background:'+it.c.col+';width:76px;height:76px;border-radius:22px;display:grid;place-items:center;flex:none">'+ic(it.w.p)+'</span>'+
  '<div style="flex:1"><div style="font-size:24px;font-weight:900">'+it.w.ar+'</div><div class="mut">مِن قِسمِ '+it.c.ar+'</div></div>'+
- '<button class="say" data-say="'+esc(dialText(it.w))+'">'+ic('speaker')+'</button></div>'+
+ '<button class="say" aria-label="استمع" data-say="'+esc(dialText(it.w))+'">'+ic('speaker')+'</button></div>'+
  '<button class="btn light" style="margin-top:10px" data-go="#/word/'+it.c.id+'">أَتَعَلَّمُها</button></div>'}
 
 /* ---------- wrap home ---------- */
@@ -90,7 +90,7 @@ navHtml=function(){var h=_navHtml();
 /* ---------- 1) record-the-word loop ---------- */
 var RKEY='qamoos_rec';
 function recs(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return {}}}
-function saveRecs(r){try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}}
+function saveRecs(r){try{localStorage.setItem(RKEY,JSON.stringify(r));return true}catch(e){return false}}
 var REC=null,MR=null,CH=[];
 function recBtn(w){return '<button class="btn light" data-qx="rec" data-id="'+w.id+'" style="margin-top:8px">قَلِّد ثُمَّ قارِن</button>'}
 var _vWords=vWords;
@@ -112,7 +112,7 @@ function startRec(id){var s=document.getElementById('qst');
   MR.ondataavailable=function(e){if(e.data.size)CH.push(e.data)};
   MR.onstop=function(){stm.getTracks().forEach(function(t){t.stop()});
    var b=new Blob(CH,{type:MR.mimeType||'audio/webm'});var fr=new FileReader();
-   fr.onload=function(){var r=recs();r[id]=fr.result;saveRecs(r);closeOv();recModal(id)};
+   fr.onload=function(){var r=recs();r[id]=fr.result;var ok=saveRecs(r);if(!ok){delete r[id];ov('<h2 style="margin:0 0 8px">المساحة لا تكفي</h2><p class="mut" style="margin:0 0 12px">لم يُحفَظ التسجيل الجديد. امسحي تسجيلًا قديمًا من ألبوم التسجيلات ثم أعيدي المحاولة.</p><div class="qrecb"><button class="btn" data-qx="close">حسنًا</button></div>');return}closeOv();recModal(id)};
    fr.readAsDataURL(b)};
   MR.start();if(s)s.textContent='يُسجَّل الآن… قُلِ الكَلِمَة';
   setTimeout(function(){stopRec();if(s)s.textContent='تَمَّ الحِفظ'},3000);
