@@ -28,7 +28,7 @@ main{padding:16px 14px 8px;display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
 .card.flat{box-shadow:var(--sh2)}
 .b2{font-weight:800}
-.mut{color:var(--ink2);font-size:13.5px;line-height:1.6}
+.mut{color:#ffffff;font-size:13.5px;line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#fff;font-weight:800;font-size:16px;padding:13px 22px;border-radius:999px;box-shadow:0 6px 14px rgba(14,140,127,.28)}
 .btn.peach{background:#F5A623;box-shadow:0 6px 14px rgba(245,166,35,.3)}
 .btn.light{background:#fff;color:#0B7A6E;box-shadow:var(--sh2)}
@@ -251,7 +251,7 @@ function navHtml(){
 function ar2(id){var u=UI.filter(function(x){return x.id===id})[0];return u?u.ar:'';}
 function head(title,sub,back){
  return '<header class="top">'+(back?'<button class="back" data-go="'+back+'" aria-label="رجوع" title="رجوع">'+ic('back')+'</button>':'')+
- '<small>قاموس طفلي</small><h1>'+title+'</h1>'+(sub?'<div class="mut" style="color:#EAF7F4;margin-top:4px">'+sub+'</div>':'')+'</header>';
+ '<small>قاموس طفلي</small><h1>'+title+'</h1>'+(sub?'<div class="mut" style="color:#ffffff;margin-top:4px">'+sub+'</div>':'')+'</header>';
 }
 function stars(){return '<div class="stars">'+ic('star')+' '+ar(S.stars)+' نجمة</div>';}
 /* ==== screens ==== */
