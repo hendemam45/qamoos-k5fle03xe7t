@@ -396,5 +396,9 @@ render();
 Promise.all([1,2,3,4].map(function(n){return fetch('qart'+n+'.txt?v=5').then(function(r){return r.json()})}).concat([fetch('qart5a.txt?v=5').then(function(r){return r.json()}),fetch('qart5b.txt?v=5').then(function(r){return r.json()}),fetch('qart6.txt?v=1').then(function(r){return r.json()}),fetch('qart7.txt?v=1').then(function(r){return r.json()}),fetch('qart8.txt?v=1').then(function(r){return r.json()}),fetch('qart9.txt?v=1').then(function(r){return r.json()})])).then(function(a){a.forEach(function(o){for(var k in o)IC[k]=o[k]});render();}).catch(function(){});
 </script>
 <script src="qfx.js?v=5"></script><script src="qx-ladder.js?v=1"></script>
+
+<script>/* BUILD_STAMP-HIDE */
+(function(){function f(){try{var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.nodeValue&&n.nodeValue.indexOf('{{')>-1?1:3}}),n;while((n=w.nextNode())){var t=n.nodeValue.replace(/\s*•?\s*\{\{BUILD_STAMP\}\}/g,'').replace(/الإصدار\s*$/,'').trim();if(!t){if(n.parentElement)n.parentElement.style.display='none'}else{n.nodeValue=t}}}catch(e){}}[600,1800,3500].forEach(function(ms){setTimeout(f,ms)})})();
+</script>
 </body>
 </html>
